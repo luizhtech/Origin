@@ -7,12 +7,12 @@ export const ease = [0.22, 1, 0.36, 1] as const;
 export const easeOut = [0.16, 1, 0.3, 1] as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28, filter: 'blur(6px)' },
+  hidden: { opacity: 0, y: 32, filter: 'blur(8px)' },
   visible: {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.8, ease },
+    transition: { duration: 0.9, ease },
   },
 };
 
@@ -33,7 +33,7 @@ export const scaleIn: Variants = {
 
 export const staggerContainer: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } },
 };
 
 export const staggerSlow: Variants = {
@@ -42,12 +42,12 @@ export const staggerSlow: Variants = {
 };
 
 export const wordReveal: Variants = {
-  hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
+  hidden: { opacity: 0, y: 28, filter: 'blur(10px)' },
   visible: {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: 0.9, ease },
+    transition: { duration: 1, ease },
   },
 };
 

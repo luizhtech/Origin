@@ -23,15 +23,15 @@ export function Results() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="mb-20 max-w-2xl"
+          className="mb-24 max-w-2xl"
         >
           <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-[0.3em] text-origin/80">
             03 — Resultados
           </motion.span>
-          <motion.h2 variants={fadeUp} className="mt-5 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
+          <motion.h2 variants={fadeUp} className="mt-6 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
             Números que <span className="font-display italic text-white/70">falam</span>.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 text-lg text-white/50">
+          <motion.p variants={fadeUp} className="mt-6 text-lg leading-relaxed text-white/50">
             Cada número representa uma origem. Uma pessoa que decidiu começar
             e não parou mais.
           </motion.p>
@@ -55,8 +55,8 @@ export function Results() {
                 <div className="text-4xl font-medium tracking-tight text-white lg:text-5xl">
                   <Counter to={s.value} suffix={s.suffix} />
                 </div>
-                <div className="mt-4 text-sm font-medium text-white/80">{s.label}</div>
-                <div className="mt-1 text-xs text-white/40">{s.sub}</div>
+                <div className="mt-5 text-sm font-medium text-white/80">{s.label}</div>
+                <div className="mt-1.5 text-xs text-white/40">{s.sub}</div>
               </div>
             </motion.div>
           ))}

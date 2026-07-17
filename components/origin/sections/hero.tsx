@@ -33,7 +33,7 @@ export function Hero() {
         >
           <motion.span
             variants={wordReveal}
-            className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-white/55 backdrop-blur-sm"
+            className="mb-14 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-white/55 backdrop-blur-sm"
           >
             <OriginMark size={14} stroke={1.5} progress={0.3} />
             An immersive DevClub experience
@@ -68,7 +68,7 @@ export function Hero() {
           <motion.p
             variants={wordReveal}
             transition={{ delay: 0.2 }}
-            className="mt-10 max-w-2xl text-pretty text-lg leading-relaxed text-white/45"
+            className="mt-12 max-w-2xl text-pretty text-lg leading-relaxed text-white/45"
           >
             Do primeiro contato com código ao primeiro emprego na área.
             Um método completo, mentoria real e uma comunidade que evolui junto —
@@ -77,12 +77,12 @@ export function Hero() {
 
           <motion.div
             variants={staggerContainer}
-            className="mt-14 flex flex-col items-center gap-4 sm:flex-row"
+            className="mt-16 flex flex-col items-center gap-4 sm:flex-row"
           >
             <motion.a
               href="#cta"
               variants={wordReveal}
-              className="btn-primary group relative inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-medium text-black"
+              className="btn-primary group relative inline-flex items-center gap-2 rounded-full bg-white px-10 py-4 text-sm font-medium text-black"
             >
               <span className="relative z-10">Quero fazer parte</span>
               <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -92,7 +92,7 @@ export function Hero() {
               href="#formacoes"
               variants={wordReveal}
               onMouseMove={onSecondaryMove}
-              className="btn-secondary group inline-flex items-center gap-2 rounded-full border border-white/15 px-9 py-4 text-sm font-medium text-white/80"
+              className="btn-secondary group inline-flex items-center gap-2 rounded-full border border-white/15 px-10 py-4 text-sm font-medium text-white/80"
             >
               <span className="relative z-10">Conhecer as formações</span>
             </motion.a>

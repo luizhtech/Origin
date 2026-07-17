@@ -19,12 +19,12 @@ export function Companies() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: '-100px' }}
-        className="mx-auto mb-12 max-w-7xl px-6 lg:px-10"
+        className="mx-auto mb-16 max-w-7xl px-6 lg:px-10"
       >
         <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-[0.3em] text-origin/80">
           06 — Empresas
         </motion.span>
-        <motion.h2 variants={fadeUp} className="mt-5 max-w-2xl text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl">
+        <motion.h2 variants={fadeUp} className="mt-6 max-w-2xl text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl">
           Onde nossos alunos <span className="font-display italic text-white/70">chegam</span>.
         </motion.h2>
       </motion.div>

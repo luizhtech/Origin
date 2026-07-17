@@ -59,15 +59,15 @@ export function Formations() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="mb-16 max-w-2xl"
+          className="mb-20 max-w-2xl"
         >
           <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-[0.3em] text-origin/80">
             01 — Formações
           </motion.span>
-          <motion.h2 variants={fadeUp} className="mt-5 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
+          <motion.h2 variants={fadeUp} className="mt-6 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
             Escolha seu <span className="font-display italic text-white/70">caminho</span>.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 text-lg text-white/50">
+          <motion.p variants={fadeUp} className="mt-6 text-lg leading-relaxed text-white/50">
             Trilhas completas, estruturadas passo a passo. Cada formação é uma jornada
             com começo, meio e resultado.
           </motion.p>

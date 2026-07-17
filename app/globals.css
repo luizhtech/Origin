@@ -83,10 +83,11 @@
   .btn-primary {
     position: relative;
     overflow: hidden;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
       0 0 0 0 hsl(var(--origin) / 0);
+    will-change: transform, box-shadow;
   }
   .btn-primary::before {
     content: "";
@@ -95,17 +96,17 @@
     background: linear-gradient(
       120deg,
       transparent 30%,
-      rgba(255, 255, 255, 0.45) 50%,
+      rgba(255, 255, 255, 0.5) 50%,
       transparent 70%
     );
     transform: translateX(-100%);
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.3) inset,
-      0 12px 40px -12px hsl(var(--origin) / 0.5),
-      0 0 30px -8px hsl(var(--origin) / 0.3);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.35) inset,
+      0 16px 48px -12px hsl(var(--origin) / 0.45),
+      0 0 36px -8px hsl(var(--origin) / 0.25);
   }
   .btn-primary:hover::before {
     transform: translateX(100%);
@@ -118,26 +119,28 @@
   .btn-secondary {
     position: relative;
     overflow: hidden;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.4s ease, background-color 0.4s ease,
-      box-shadow 0.4s ease;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
   }
   .btn-secondary::before {
     content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      120px circle at var(--mx, 50%) var(--my, 50%),
-      hsl(var(--origin) / 0.12),
-      transparent 60%
+      140px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--origin) / 0.15),
+      transparent 65%
     );
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-secondary:hover {
     transform: translateY(-2px) scale(1.02);
     border-color: hsl(var(--origin) / 0.35);
-    box-shadow: 0 8px 30px -10px hsl(var(--origin) / 0.2);
+    box-shadow: 0 12px 36px -10px hsl(var(--origin) / 0.18);
   }
   .btn-secondary:hover::before {
     opacity: 1;
@@ -148,15 +151,17 @@
 
   /* Premium card */
   .card-premium {
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.5s ease, background-color 0.5s ease,
-      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 0 0 0 0 hsl(var(--origin) / 0);
+    will-change: transform, box-shadow;
   }
   .card-premium:hover {
     transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.5),
-      0 0 40px -10px hsl(var(--origin) / 0.12);
+    box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.55),
+      0 0 48px -12px hsl(var(--origin) / 0.1);
   }
 
   /* Premium link underline */

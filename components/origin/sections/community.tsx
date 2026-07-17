@@ -36,15 +36,15 @@ export function Community() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="mb-16 max-w-2xl"
+          className="mb-20 max-w-2xl"
         >
           <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-[0.3em] text-origin/80">
             04 — Comunidade
           </motion.span>
-          <motion.h2 variants={fadeUp} className="mt-5 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
+          <motion.h2 variants={fadeUp} className="mt-6 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
             Ninguém evolui <span className="font-display italic text-white/70">sozinho</span>.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 text-lg text-white/50">
+          <motion.p variants={fadeUp} className="mt-6 text-lg leading-relaxed text-white/50">
             A jornada é individual, mas o caminho é coletivo. Aqui você nunca
             é o único aprendendo.
           </motion.p>
@@ -72,8 +72,8 @@ export function Community() {
                     <Icon size={20} strokeWidth={1.5} />
                   </div>
 
-                  <h3 className="mt-6 text-lg font-medium text-white">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/45">{item.desc}</p>
+                  <h3 className="mt-7 text-lg font-medium text-white">{item.title}</h3>
+                  <p className="mt-3.5 text-sm leading-relaxed text-white/45">{item.desc}</p>
                 </div>
 
                 <div className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-origin to-transparent transition-all duration-500 group-hover:w-full" />

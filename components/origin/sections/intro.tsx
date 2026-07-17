@@ -23,7 +23,7 @@ export function Intro() {
         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         className="flex flex-col items-center"
       >
-        <OriginSymbol progress={0.12} size={240} stroke={1.5} className="mb-12" />
+        <OriginSymbol progress={0.12} size={240} stroke={1.5} className="mb-14" />
 
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -47,7 +47,7 @@ export function Intro() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 text-center font-display text-4xl leading-tight text-white/90 sm:text-5xl md:text-6xl"
+          className="mt-10 text-center font-display text-4xl leading-tight text-white/90 sm:text-5xl md:text-6xl"
         >
           Todo especialista
           <br />

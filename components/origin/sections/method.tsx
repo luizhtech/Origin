@@ -33,16 +33,16 @@ export function Method() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="mb-20 max-w-2xl"
+          className="mb-24 max-w-2xl"
         >
           <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-[0.3em] text-origin/80">
             02 — Método
           </motion.span>
-          <motion.h2 variants={fadeUp} className="mt-5 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
+          <motion.h2 variants={fadeUp} className="mt-6 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
             A evolução não é um <span className="font-display italic text-white/70">salto</span>.
             <br />É uma sequência.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 text-lg text-white/50">
+          <motion.p variants={fadeUp} className="mt-6 text-lg leading-relaxed text-white/50">
             Cada etapa constrói a próxima. Sem atalhos, sem mágica — só direção certa
             e prática constante.
           </motion.p>
@@ -57,7 +57,7 @@ export function Method() {
             style={{ height: lineHeight }}
           />
 
-          <div className="space-y-12 md:space-y-0">
+          <div className="space-y-14 md:space-y-0">
             {steps.map((step, i) => {
               const isLeft = i % 2 === 0;
               return (

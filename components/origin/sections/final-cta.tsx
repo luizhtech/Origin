@@ -18,7 +18,7 @@ export function FinalCTA() {
           viewport={{ once: true, margin: '-100px' }}
           className="flex flex-col items-center"
         >
-          <motion.div variants={fadeUp} className="mb-12">
+          <motion.div variants={fadeUp} className="mb-14">
             <OriginSymbol progress={0.12} size={220} stroke={1.5} completeOnScroll />
           </motion.div>
 
@@ -37,27 +37,27 @@ export function FinalCTA() {
 
           <motion.h2
             variants={fadeUp}
-            className="mt-10 text-balance font-display text-5xl font-normal italic leading-tight tracking-tight text-white/90 sm:text-6xl md:text-7xl"
+            className="mt-12 text-balance font-display text-5xl font-normal italic leading-tight tracking-tight text-white/90 sm:text-6xl md:text-7xl"
           >
             Every expert had an origin.
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 text-balance text-2xl font-medium tracking-tight text-white/70 sm:text-3xl"
+            className="mt-8 text-balance text-2xl font-medium tracking-tight text-white/70 sm:text-3xl"
           >
             Now it&apos;s your turn.
           </motion.p>
 
           <motion.p
             variants={fadeUp}
-            className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/40"
+            className="mt-10 max-w-xl text-pretty text-base leading-relaxed text-white/40"
           >
             O primeiro passo é o mais difícil. Mas é o único que precisa ser dado
             sozinho. A partir daqui, você evolui com a comunidade.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-12">
+          <motion.div variants={fadeUp} className="mt-14">
             <a
               href="#top"
               className="btn-primary group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-10 py-4 text-base font-medium text-black"
@@ -67,7 +67,7 @@ export function FinalCTA() {
             </a>
           </motion.div>
 
-          <motion.p variants={fadeUp} className="mt-8 text-xs text-white/25">
+          <motion.p variants={fadeUp} className="mt-10 text-xs text-white/25">
             +30 mil alunos já começaram. Sua vez é agora.
           </motion.p>
         </motion.div>

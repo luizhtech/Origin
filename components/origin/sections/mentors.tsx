@@ -44,15 +44,15 @@ export function Mentors() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
-          className="mb-16 max-w-2xl"
+          className="mb-20 max-w-2xl"
         >
           <motion.span variants={fadeUp} className="text-xs font-medium uppercase tracking-[0.3em] text-origin/80">
             05 — Mentores
           </motion.span>
-          <motion.h2 variants={fadeUp} className="mt-5 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
+          <motion.h2 variants={fadeUp} className="mt-6 text-balance text-4xl font-medium tracking-tight text-white sm:text-5xl">
             Quem já chegou, <span className="font-display italic text-white/70">guia</span>.
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-5 text-lg text-white/50">
+          <motion.p variants={fadeUp} className="mt-6 text-lg leading-relaxed text-white/50">
             Mentores com experiência real de mercado. Pessoas que estão onde
             você quer chegar.
           </motion.p>
@@ -76,9 +76,9 @@ export function Mentors() {
                 <div className="flex h-24 w-24 items-center justify-center rounded-full border border-white/10 bg-white/5 text-2xl font-medium text-white/30 transition-all duration-500 group-hover:scale-110 group-hover:border-origin/30 group-hover:text-origin">
                   {m.initials}
                 </div>
-                <h3 className="mt-6 text-lg font-medium text-white">{m.name}</h3>
-                <p className="mt-1 text-xs text-white/40">{m.role}</p>
-                <p className="mt-2 text-xs text-origin/70">{m.specialty}</p>
+                <h3 className="mt-7 text-lg font-medium text-white">{m.name}</h3>
+                <p className="mt-1.5 text-xs text-white/40">{m.role}</p>
+                <p className="mt-2.5 text-xs text-origin/70">{m.specialty}</p>
               </div>
 
               {/* hover reveal bio */}

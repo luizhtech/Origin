@@ -15,11 +15,13 @@ const links = [
 
 export function Nav() {
   const [visible, setVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setVisible(latest > 400);
+    setScrolled(latest > 80);
   });
 
   return (
@@ -33,9 +35,15 @@ export function Nav() {
       className="fixed top-0 left-0 right-0 z-50"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mt-4 flex items-center justify-between rounded-2xl border border-white/5 bg-black/40 px-5 py-3 backdrop-blur-xl">
+        <div
+          className={`mt-4 flex items-center justify-between rounded-2xl border px-5 py-3 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled
+              ? 'border-white/8 bg-black/50 backdrop-blur-2xl'
+              : 'border-white/5 bg-black/30 backdrop-blur-lg'
+          }`}
+        >
           <a href="#top" className="group flex items-center gap-3">
-            <span className="transition-transform duration-500 group-hover:rotate-90">
+            <span className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-180">
               <OriginMark size={22} stroke={1.5} progress={0.25} />
             </span>
             <span className="flex flex-col leading-none">
@@ -53,7 +61,7 @@ export function Nav() {
               <a
                 key={l.href}
                 href={l.href}
-                className="link-underline rounded-md px-3 py-1.5 text-sm text-white/55 transition-colors hover:text-white"
+                className="link-underline rounded-md px-3 py-1.5 text-sm text-white/55 transition-colors duration-300 hover:text-white"
               >
                 {l.label}
               </a>
@@ -83,7 +91,8 @@ export function Nav() {
           <motion.nav
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/5 bg-black/60 p-4 backdrop-blur-xl md:hidden"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/5 bg-black/60 p-4 backdrop-blur-2xl md:hidden"
           >
             {links.map((l) => (
               <a
