@@ -79,6 +79,11 @@ export function Method() {
                       transition={{ duration: 0.5, delay: 0.2 }}
                       className="block h-3.5 w-3.5 rounded-full border-2 border-origin bg-background"
                     />
+                    <motion.span
+                      className="absolute inset-0 block h-3.5 w-3.5 rounded-full bg-origin"
+                      animate={{ opacity: [0.3, 0, 0.3], scale: [1, 2, 1] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }}
+                    />
                   </div>
 
                   {/* content */}

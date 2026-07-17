@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Counter } from '../counter';
-import { fadeUp, staggerContainer } from '../motion';
+import { fadeUp, staggerContainer, ease } from '../motion';
 
 const stats = [
   { value: 30, suffix: ' mil+', label: 'Alunos formados', sub: 'em todo o Brasil' },
@@ -48,7 +48,7 @@ export function Results() {
             <motion.div
               key={s.label}
               variants={fadeUp}
-              className="group relative bg-background p-8 transition-colors hover:bg-white/[0.02] lg:p-12"
+              className="card-premium group relative bg-background p-8 hover:bg-white/[0.02] lg:p-12"
             >
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-origin/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
               <div className="relative">

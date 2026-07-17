@@ -49,7 +49,7 @@ export function FinalCTA() {
           <motion.div variants={fadeUp} className="mt-12">
             <a
               href="#top"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all hover:scale-[1.03]"
+              className="btn-primary group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-10 py-4 text-base font-medium text-black"
             >
               <span className="relative z-10">Quero iniciar minha jornada</span>
               <span className="relative z-10 transition-transform group-hover:translate-x-1">→</span>

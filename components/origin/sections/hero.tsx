@@ -1,10 +1,24 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useRef } from 'react';
 import { HeroBackground } from './hero-background';
-import { fadeUp, staggerContainer } from '../motion';
+import { staggerContainer, wordReveal, ease } from '../motion';
 
 export function Hero() {
+  const secondaryRef = useRef<HTMLAnchorElement>(null);
+
+  const titleLine1 = 'Aprenda programação com quem já transformou';
+  const titleHighlight = 'milhares de carreiras';
+
+  const onSecondaryMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = secondaryRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-background">
       <HeroBackground />
@@ -17,7 +31,7 @@ export function Hero() {
           className="flex flex-col items-center"
         >
           <motion.span
-            variants={fadeUp}
+            variants={wordReveal}
             className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/60 backdrop-blur-sm"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-origin animate-pulse-soft" />
@@ -25,15 +39,34 @@ export function Hero() {
           </motion.span>
 
           <motion.h2
-            variants={fadeUp}
+            variants={staggerContainer}
             className="max-w-4xl text-balance text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            Aprenda programação com quem já transformou{' '}
-            <span className="font-display italic text-origin">milhares de carreiras</span>.
+            {titleLine1.split(' ').map((word, i) => (
+              <span key={i} className="inline-block overflow-hidden align-bottom">
+                <motion.span className="inline-block" variants={wordReveal}>
+                  {word}
+                  {i < titleLine1.split(' ').length - 1 ? '\u00A0' : ''}
+                </motion.span>
+              </span>
+            ))}
+            <br />
+            <span className="font-display italic text-origin">
+              {titleHighlight.split(' ').map((word, i) => (
+                <span key={i} className="inline-block overflow-hidden align-bottom">
+                  <motion.span className="inline-block" variants={wordReveal}>
+                    {word}
+                    {i < titleHighlight.split(' ').length - 1 ? '\u00A0' : ''}
+                  </motion.span>
+                </span>
+              ))}
+              .
+            </span>
           </motion.h2>
 
           <motion.p
-            variants={fadeUp}
+            variants={wordReveal}
+            transition={{ delay: 0.2 }}
             className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-white/50"
           >
             Do primeiro contato com código ao primeiro emprego na área.
@@ -42,22 +75,26 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            variants={fadeUp}
+            variants={staggerContainer}
             className="mt-12 flex flex-col items-center gap-4 sm:flex-row"
           >
-            <a
+            <motion.a
               href="#cta"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black transition-all hover:scale-[1.02]"
+              variants={wordReveal}
+              className="btn-primary group relative inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black"
             >
               <span className="relative z-10">Quero fazer parte</span>
-              <span className="relative z-10 transition-transform group-hover:translate-x-1">→</span>
-            </a>
-            <a
+              <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </motion.a>
+            <motion.a
+              ref={secondaryRef}
               href="#formacoes"
-              className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-8 py-3.5 text-sm font-medium text-white/80 transition-all hover:border-white/30 hover:bg-white/5 hover:text-white"
+              variants={wordReveal}
+              onMouseMove={onSecondaryMove}
+              className="btn-secondary group inline-flex items-center gap-2 rounded-full border border-white/15 px-8 py-3.5 text-sm font-medium text-white/80"
             >
-              Conhecer as formações
-            </a>
+              <span className="relative z-10">Conhecer as formações</span>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>

@@ -53,7 +53,7 @@ export function Nav() {
           <div className="hidden md:block">
             <a
               href="#cta"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-black transition-all hover:bg-origin hover:text-black"
+              className="btn-primary group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-black"
             >
               Começar
               <span className="transition-transform group-hover:translate-x-0.5">→</span>

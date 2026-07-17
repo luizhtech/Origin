@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { MessageCircle, Calendar, GraduationCap, Users } from 'lucide-react';
-import { fadeUp, staggerContainer } from '../motion';
+import { fadeUp, staggerContainer, ease } from '../motion';
 
 const items = [
   {
@@ -63,8 +63,7 @@ export function Community() {
               <motion.div
                 key={item.title}
                 variants={fadeUp}
-                whileHover={{ y: -6 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.01] p-8 transition-colors hover:border-origin/20"
+                className="card-premium group relative overflow-hidden rounded-2xl border border-white/5 bg-white/[0.01] p-8 hover:border-origin/20"
               >
                 <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-origin/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
 

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Linkedin, Briefcase } from 'lucide-react';
-import { fadeUp, staggerContainer } from '../motion';
+import { fadeUp, staggerContainer, ease } from '../motion';
 
 const mentors = [
   {
@@ -69,7 +69,7 @@ export function Mentors() {
             <motion.div
               key={m.name}
               variants={fadeUp}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent"
+              className="card-premium group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/5 bg-gradient-to-b from-white/[0.03] to-transparent"
             >
               {/* avatar / initials */}
               <div className="flex h-full flex-col items-center justify-center p-8 text-center">
