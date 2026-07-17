@@ -1,0 +1,100 @@
+'use client';
+
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+
+const links = [
+  { label: 'Formações', href: '#formacoes' },
+  { label: 'Método', href: '#metodo' },
+  { label: 'Resultados', href: '#resultados' },
+  { label: 'Comunidade', href: '#comunidade' },
+  { label: 'Mentores', href: '#mentores' },
+];
+
+export function Nav() {
+  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setVisible(latest > 400);
+  });
+
+  return (
+    <motion.header
+      initial={{ y: -100, opacity: 0 }}
+      animate={{
+        y: visible ? 0 : -100,
+        opacity: visible ? 1 : 0,
+      }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-0 left-0 right-0 z-50"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+        <div className="mt-4 flex items-center justify-between rounded-2xl border border-white/5 bg-black/40 px-5 py-3 backdrop-blur-xl">
+          <a href="#top" className="flex items-center gap-2.5 text-sm font-medium tracking-[0.2em] text-white/90">
+            <span className="inline-block h-2.5 w-2.5 rounded-full border border-origin/60" />
+            ORIGIN
+          </a>
+
+          <nav className="hidden items-center gap-8 md:flex">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-sm text-white/55 transition-colors hover:text-white"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:block">
+            <a
+              href="#cta"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-medium text-black transition-all hover:bg-origin hover:text-black"
+            >
+              Começar
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          </div>
+
+          <button
+            className="md:hidden text-white/70"
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/5 bg-black/60 p-4 backdrop-blur-xl md:hidden"
+          >
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-sm text-white/70 hover:bg-white/5 hover:text-white"
+              >
+                {l.label}
+              </a>
+            ))}
+            <a
+              href="#cta"
+              onClick={() => setOpen(false)}
+              className="mt-2 rounded-full bg-white px-5 py-2.5 text-center text-sm font-medium text-black"
+            >
+              Começar jornada
+            </a>
+          </motion.nav>
+        )}
+      </div>
+    </motion.header>
+  );
+}

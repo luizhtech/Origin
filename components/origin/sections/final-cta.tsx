@@ -1,0 +1,66 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { OriginSymbol } from '../origin-symbol';
+import { fadeUp, staggerContainer } from '../motion';
+
+export function FinalCTA() {
+  return (
+    <section id="cta" className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background py-32">
+      {/* radial glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-origin/8 blur-[140px]" />
+
+      <div className="relative mx-auto max-w-3xl px-6 text-center">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          className="flex flex-col items-center"
+        >
+          <motion.div variants={fadeUp} className="mb-12">
+            <OriginSymbol progress={0.12} size={200} stroke={1.5} completeOnScroll />
+          </motion.div>
+
+          <motion.span
+            variants={fadeUp}
+            className="text-xs font-medium uppercase tracking-[0.4em] text-white/40"
+          >
+            DevClub ORIGIN
+          </motion.span>
+
+          <motion.h2
+            variants={fadeUp}
+            className="mt-8 text-balance text-5xl font-medium leading-tight tracking-tight text-white sm:text-6xl md:text-7xl"
+          >
+            Sua origem
+            <br />
+            começa <span className="font-display italic text-origin">hoje</span>.
+          </motion.h2>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-8 max-w-xl text-pretty text-lg text-white/50"
+          >
+            O primeiro passo é o mais difícil. Mas é o único que precisa ser dado
+            sozinho. A partir daqui, você evolui com a comunidade.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="mt-12">
+            <a
+              href="#top"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-10 py-4 text-base font-medium text-black transition-all hover:scale-[1.03]"
+            >
+              <span className="relative z-10">Quero iniciar minha jornada</span>
+              <span className="relative z-10 transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          </motion.div>
+
+          <motion.p variants={fadeUp} className="mt-8 text-xs text-white/30">
+            +30 mil alunos já começaram. Sua vez é agora.
+          </motion.p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
