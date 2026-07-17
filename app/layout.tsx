@@ -18,9 +18,9 @@ const display = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://devclub.com.br'),
-  title: 'ORIGIN — Todo especialista teve uma origem | DevClub',
+  title: 'ORIGIN — An immersive DevClub experience',
   description:
-    'Aprenda programação com quem já transformou milhares de carreiras. Da primeira linha de código ao primeiro emprego: sua jornada de evolução começa no DevClub.',
+    'ORIGIN: uma experiência imersiva do DevClub. Da primeira linha de código ao primeiro emprego — todo especialista teve uma origem. Sua jornada de evolução começa aqui.',
   keywords: [
     'DevClub',
     'programação',
@@ -35,16 +35,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    title: 'ORIGIN — Todo especialista teve uma origem',
+    title: 'ORIGIN — An immersive DevClub experience',
     description:
-      'Aprenda programação com quem já transformou milhares de carreiras. Sua jornada de evolução começa no DevClub.',
-    siteName: 'DevClub ORIGIN',
+      'Todo especialista teve uma origem. Sua jornada de evolução começa no DevClub.',
+    siteName: 'ORIGIN',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ORIGIN — Todo especialista teve uma origem',
+    title: 'ORIGIN — An immersive DevClub experience',
     description:
-      'Aprenda programação com quem já transformou milhares de carreiras.',
+      'Todo especialista teve uma origem. Sua jornada começa hoje.',
   },
   robots: { index: true, follow: true },
   themeColor: '#0a0a0a',

@@ -29,16 +29,25 @@ export function Intro() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="text-xs font-medium uppercase tracking-[0.4em] text-white/40"
+          className="text-sm font-medium tracking-[0.5em] text-white/60"
         >
-          DevClub
+          ORIGIN
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6, duration: 0.6 }}
+          className="mt-2 text-[10px] tracking-[0.25em] text-white/25"
+        >
+          AN IMMERSIVE DEVCLUB EXPERIENCE
         </motion.p>
 
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 text-center font-display text-4xl leading-tight text-white/90 sm:text-5xl md:text-6xl"
+          transition={{ delay: 0.8, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 text-center font-display text-4xl leading-tight text-white/90 sm:text-5xl md:text-6xl"
         >
           Todo especialista
           <br />
@@ -49,7 +58,7 @@ export function Intro() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
+        transition={{ delay: 1.6, duration: 0.8 }}
         className="absolute bottom-12 flex flex-col items-center gap-3"
       >
         <span className="text-[10px] uppercase tracking-[0.3em] text-white/30">

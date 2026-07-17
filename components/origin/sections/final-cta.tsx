@@ -19,28 +19,39 @@ export function FinalCTA() {
           className="flex flex-col items-center"
         >
           <motion.div variants={fadeUp} className="mb-12">
-            <OriginSymbol progress={0.12} size={200} stroke={1.5} completeOnScroll />
+            <OriginSymbol progress={0.12} size={220} stroke={1.5} completeOnScroll />
           </motion.div>
 
           <motion.span
             variants={fadeUp}
-            className="text-xs font-medium uppercase tracking-[0.4em] text-white/40"
+            className="text-xs font-medium tracking-[0.4em] text-white/40"
           >
-            DevClub ORIGIN
+            ORIGIN
+          </motion.span>
+          <motion.span
+            variants={fadeUp}
+            className="mt-1.5 text-[10px] tracking-[0.25em] text-white/20"
+          >
+            POWERED BY DEVCLUB
           </motion.span>
 
           <motion.h2
             variants={fadeUp}
-            className="mt-8 text-balance text-5xl font-medium leading-tight tracking-tight text-white sm:text-6xl md:text-7xl"
+            className="mt-10 text-balance font-display text-5xl font-normal italic leading-tight tracking-tight text-white/90 sm:text-6xl md:text-7xl"
           >
-            Sua origem
-            <br />
-            começa <span className="font-display italic text-origin">hoje</span>.
+            Every expert had an origin.
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
-            className="mt-8 max-w-xl text-pretty text-lg text-white/50"
+            className="mt-6 text-balance text-2xl font-medium tracking-tight text-white/70 sm:text-3xl"
+          >
+            Now it&apos;s your turn.
+          </motion.p>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/40"
           >
             O primeiro passo é o mais difícil. Mas é o único que precisa ser dado
             sozinho. A partir daqui, você evolui com a comunidade.
@@ -51,12 +62,12 @@ export function FinalCTA() {
               href="#top"
               className="btn-primary group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-10 py-4 text-base font-medium text-black"
             >
-              <span className="relative z-10">Quero iniciar minha jornada</span>
-              <span className="relative z-10 transition-transform group-hover:translate-x-1">→</span>
+              <span className="relative z-10">Começar minha jornada</span>
+              <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
           </motion.div>
 
-          <motion.p variants={fadeUp} className="mt-8 text-xs text-white/30">
+          <motion.p variants={fadeUp} className="mt-8 text-xs text-white/25">
             +30 mil alunos já começaram. Sua vez é agora.
           </motion.p>
         </motion.div>

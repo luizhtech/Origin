@@ -17,16 +17,24 @@ const edges = [
   [5, 10], [10, 4], [7, 11], [11, 5],
 ];
 
+const depthNodes = [
+  { x: 5, y: 45 }, { x: 30, y: 15 }, { x: 55, y: 65 },
+  { x: 80, y: 40 }, { x: 40, y: 95 }, { x: 95, y: 10 },
+  { x: 20, y: 50 }, { x: 65, y: 20 },
+];
+
 export function HeroBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 40, damping: 20, mass: 0.5 });
-  const sy = useSpring(my, { stiffness: 40, damping: 20, mass: 0.5 });
+  const sx = useSpring(mx, { stiffness: 30, damping: 25, mass: 0.8 });
+  const sy = useSpring(my, { stiffness: 30, damping: 25, mass: 0.8 });
 
-  const translateX = useTransform(sx, [-0.5, 0.5], [-15, 15]);
-  const translateY = useTransform(sy, [-0.5, 0.5], [-15, 15]);
+  const translateX = useTransform(sx, [-0.5, 0.5], [-20, 20]);
+  const translateY = useTransform(sy, [-0.5, 0.5], [-20, 20]);
+  const depthX = useTransform(sx, [-0.5, 0.5], [10, -10]);
+  const depthY = useTransform(sy, [-0.5, 0.5], [10, -10]);
 
   useEffect(() => {
     const handle = (e: MouseEvent) => {
@@ -42,7 +50,32 @@ export function HeroBackground() {
 
   return (
     <div ref={containerRef} className="absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_hsl(var(--background))_75%)]" />
+      {/* deep radial vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_hsl(var(--background))_80%)]" />
+
+      {/* depth layer — fainter, parallax opposite direction */}
+      <motion.div
+        style={{ x: depthX, y: depthY }}
+        className="absolute inset-0"
+      >
+        <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
+          {depthNodes.map((n, i) => (
+            <motion.circle
+              key={i}
+              cx={`${n.x}%`}
+              cy={`${n.y}%`}
+              r="1.5"
+              fill="hsl(var(--origin))"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 0.12 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.5, delay: 0.8 + i * 0.1 }}
+            />
+          ))}
+        </svg>
+      </motion.div>
+
+      {/* main network layer */}
       <motion.div
         style={{ x: translateX, y: translateY }}
         className="absolute inset-0"
@@ -94,12 +127,12 @@ export function HeroBackground() {
               cy={`${n.y}%`}
               r="4"
               fill="hsl(var(--origin))"
-              animate={{ scale: [1, 1.4, 1], opacity: [0.15, 0.25, 0.15] }}
+              animate={{ scale: [1, 1.4, 1], opacity: [0.1, 0.2, 0.1] }}
               transition={{
-                duration: 6,
+                duration: 7,
                 repeat: Infinity,
                 ease: 'easeInOut',
-                delay: i * 0.4,
+                delay: i * 0.5,
               }}
             />
           ))}

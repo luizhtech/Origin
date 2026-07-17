@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { HeroBackground } from './hero-background';
 import { staggerContainer, wordReveal, ease } from '../motion';
+import { OriginMark } from '../origin-symbol';
 
 export function Hero() {
   const secondaryRef = useRef<HTMLAnchorElement>(null);
@@ -32,15 +33,15 @@ export function Hero() {
         >
           <motion.span
             variants={wordReveal}
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-white/60 backdrop-blur-sm"
+            className="mb-10 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-medium text-white/55 backdrop-blur-sm"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-origin animate-pulse-soft" />
-            A jornada começa aqui
+            <OriginMark size={14} stroke={1.5} progress={0.3} />
+            An immersive DevClub experience
           </motion.span>
 
           <motion.h2
             variants={staggerContainer}
-            className="max-w-4xl text-balance text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+            className="max-w-4xl text-balance text-4xl font-medium leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
           >
             {titleLine1.split(' ').map((word, i) => (
               <span key={i} className="inline-block overflow-hidden align-bottom">
@@ -67,7 +68,7 @@ export function Hero() {
           <motion.p
             variants={wordReveal}
             transition={{ delay: 0.2 }}
-            className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-white/50"
+            className="mt-10 max-w-2xl text-pretty text-lg leading-relaxed text-white/45"
           >
             Do primeiro contato com código ao primeiro emprego na área.
             Um método completo, mentoria real e uma comunidade que evolui junto —
@@ -76,12 +77,12 @@ export function Hero() {
 
           <motion.div
             variants={staggerContainer}
-            className="mt-12 flex flex-col items-center gap-4 sm:flex-row"
+            className="mt-14 flex flex-col items-center gap-4 sm:flex-row"
           >
             <motion.a
               href="#cta"
               variants={wordReveal}
-              className="btn-primary group relative inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-medium text-black"
+              className="btn-primary group relative inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-medium text-black"
             >
               <span className="relative z-10">Quero fazer parte</span>
               <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -91,7 +92,7 @@ export function Hero() {
               href="#formacoes"
               variants={wordReveal}
               onMouseMove={onSecondaryMove}
-              className="btn-secondary group inline-flex items-center gap-2 rounded-full border border-white/15 px-8 py-3.5 text-sm font-medium text-white/80"
+              className="btn-secondary group inline-flex items-center gap-2 rounded-full border border-white/15 px-9 py-4 text-sm font-medium text-white/80"
             >
               <span className="relative z-10">Conhecer as formações</span>
             </motion.a>
