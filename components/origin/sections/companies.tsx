@@ -46,7 +46,8 @@ export function Companies() {
           {doubled.map((c, i) => (
             <span
               key={i}
-              className="whitespace-nowrap text-2xl font-medium text-white/25 transition-colors hover:text-white/60"
+              data-cursor-link
+              className="whitespace-nowrap text-2xl font-medium text-white/25 transition-colors duration-500 hover:text-white/60"
             >
               {c}
             </span>
