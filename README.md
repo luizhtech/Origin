@@ -6,7 +6,7 @@
 
 A modern institutional website focused on storytelling, visual identity, interaction and user experience.
 
-[🌐 Live Demo](https://origin-livid.vercel.app/)
+<img width="1916" height="738" alt="image" src="https://github.com/user-attachments/assets/35c170a9-c42d-4bab-bedd-7ea189cdbaae" />
 
 </div>
 
